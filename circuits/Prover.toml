@@ -1,0 +1,45 @@
+# Prover.toml — concrete witness for the canonical test vector (holder 0).
+#
+# These values ARE the worked example in docs/CANONICAL-SPEC.md §9. They were computed
+# with @zkpassport/poseidon2 v0.6.2 (a Noir-compatible BN254 Poseidon2 sponge) and the
+# Merkle path is verified to reconstruct `root` (circuits/verify_path.mjs).
+#
+# ⚠️ PENDING TOOLCHAIN CONFIRMATION: these digests were NOT yet produced by the pinned
+# nargo/bb. Run BENCHMARK.md step 4 to confirm `nargo execute` accepts this witness and
+# yields the same `root`/`nullifierHash`. If the pinned Noir's Poseidon2 differs from
+# this library's output, REGENERATE every value (the script + this file + §9) from the
+# toolchain and treat the toolchain as the source of truth.
+#
+# Holder 0:  address=0x01, balance=150, threshold=100  => qualifies (150 >= 100).
+
+# ---- PUBLIC INPUTS (canonical order: root, threshold, tokenAddr, campaignId, recipient, nullifierHash) ----
+root           = "0x274d0e8c8390647b453839ffccd524d56854a4773ff4d08ebb70f49ad0ed2e20"
+threshold      = "100"
+token_addr     = "0x00000000000000000000000000000000000000aa"
+campaign_id    = "0x081085d2f7c2316c3a9e8f4ab0d32ed4d1aa01dd602adeaa6802c83279a508dd"
+recipient      = "0x00000000000000000000000000000000000000bb"
+nullifier_hash = "0x2c3be9ffca3154b8f4fbe2d11faea8b4817fcbc684fb4fcb984834d970c628e2"
+
+# ---- PRIVATE WITNESS ----
+address      = "0x0000000000000000000000000000000000000001"
+balance      = "150"
+claim_secret = "0x1111111111111111111111111111111111111111111111111111111111111111"
+path_indices = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+merkle_path  = [
+  "0x1eebcdf0574af7803df153146a698b82472b0164525c463a7794c3894baa1047",
+  "0x0ca0b4db09c32c11cbfd7fcd37a9222b5d864f803249991c8417cbcdccf6e71d",
+  "0x0e34ac2c09f45a503d2908bcb12f1cbae5fa4065759c88d501c097506a8b2290",
+  "0x21f9172d72fdcdafc312eee05cf5092980dda821da5b760a9fb8dbdf607c8a20",
+  "0x2373ea368857ec7af97e7b470d705848e2bf93ed7bef142a490f2119bcf82d8e",
+  "0x120157cfaaa49ce3da30f8b47879114977c24b266d58b0ac18b325d878aafddf",
+  "0x01c28fe1059ae0237b72334700697bdf465e03df03986fe05200cadeda66bd76",
+  "0x2d78ed82f93b61ba718b17c2dfe5b52375b4d37cbbed6f1fc98b47614b0cf21b",
+  "0x067243231eddf4222f3911defbba7705aff06ed45960b27f6f91319196ef97e1",
+  "0x1849b85f3c693693e732dfc4577217acc18295193bede09ce8b97ad910310972",
+  "0x2a775ea761d20435b31fa2c33ff07663e24542ffb9e7b293dfce3042eb104686",
+  "0x0f320b0703439a8114f81593de99cd0b8f3b9bf854601abb5b2ea0e8a3dda4a7",
+  "0x0d07f6e7a8a0e9199d6d92801fff867002ff5b4808962f9da2ba5ce1bdd26a73",
+  "0x1c4954081e324939350febc2b918a293ebcdaead01be95ec02fcbe8d2c1635d1",
+  "0x0197f2171ef99c2d053ee1fb5ff5ab288d56b9b41b4716c9214a4d97facc4c4a",
+  "0x2b9cdd484c5ba1e4d6efcc3f18734b5ac4c4a0b9102e2aeb48521a661d3feee9",
+]

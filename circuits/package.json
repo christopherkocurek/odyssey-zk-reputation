@@ -1,0 +1,14 @@
+{
+  "name": "odyssey-zk-circuit-vectors",
+  "private": true,
+  "type": "module",
+  "description": "Test-vector generation + verification helpers for the holder_threshold Noir circuit. See docs/CANONICAL-SPEC.md §9 and BENCHMARK.md. Run `npm install` then `npm run vector` / `npm run verify-path`.",
+  "scripts": {
+    "vector": "node test_vector.mjs",
+    "verify-path": "node verify_path.mjs",
+    "verify-ref": "node verify_reference.mjs"
+  },
+  "dependencies": {
+    "@zkpassport/poseidon2": "^0.6.2"
+  }
+}

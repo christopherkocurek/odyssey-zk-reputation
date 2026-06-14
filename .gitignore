@@ -1,0 +1,25 @@
+# dependencies
+node_modules/
+
+# Noir build artifacts
+target/
+*.gz
+*.json.witness
+
+# Foundry
+out/
+cache/
+broadcast/
+contracts/out/
+contracts/cache/
+
+# OS
+.DS_Store
+
+# ── Intentionally NOT published ─────────────────────────────────
+# Internal team tooling + planning + strategy stay local & private.
+.claude/
+scope/
+docs/ARCHITECTURE-BASELINE.md
+docs/INTERNAL*.md
+*.private.md

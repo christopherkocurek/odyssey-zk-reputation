@@ -1,0 +1,32 @@
+# Odyssey zk-reputation — "Iron Hands" holder-threshold circuit
+#
+# TOOLCHAIN PIN (load-bearing — see circuits/BENCHMARK.md):
+#   nargo  1.0.0-beta.2   (Noir)
+#   bb     0.82.2         (Barretenberg, paired with that nargo)
+# VERIFIED 2026-06-14: bbup's canonical bb-versions.json maps
+#   "1.0.0-beta.2" -> "0.82.2" (NOT 0.84.0). 0.82.2 is also the version that
+#   patches the UltraHonk soundness issue bbup warns about for <0.82.2, so the
+#   Solidity verifier MUST be generated with >=0.82.2. Install via:
+#       bbup -nv 1.0.0-beta.2     (auto-resolves to 0.82.2)
+# Indexer/browser: @aztec/bb.js@0.82.2 to mirror exactly.
+#
+# WHY PINNED: Noir is pre-1.0. The `std::hash::poseidon2::Poseidon2::hash(input, N)`
+# sponge API used in src/main.nr was REMOVED on Noir master (aztec-packages #12402,
+# ~May 2026). It is present in the 1.0.0-beta.x line. If you bump nargo past the
+# version where `Poseidon2::hash` exists, src/poseidon2.nr will fail to compile and
+# you MUST update the hash wrapper there (and re-verify the test vector in
+# docs/CANONICAL-SPEC.md still matches). DO NOT bump blindly.
+#
+# The paired bb is what generates the Solidity verifier and what bb.js mirrors in
+# the indexer/browser. nargo and bb versions MUST be paired (use `bbup`).
+
+[package]
+name = "holder_threshold"
+type = "bin"
+authors = ["Odyssey zk-reputation / zk-researcher"]
+# NOTE: `compiler_version` is intentionally omitted. nargo 1.0.0-beta.2 rejects a
+# pre-release tag in this field ("Requirements may only refer to full releases").
+# The toolchain is pinned out-of-band via noirup/bbup (see the header), not here.
+
+[dependencies]
+# No external deps — Poseidon2 comes from the Noir standard library (std).
