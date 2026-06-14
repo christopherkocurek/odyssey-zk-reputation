@@ -12,6 +12,8 @@ cache/
 broadcast/
 contracts/out/
 contracts/cache/
+# Vendored Foundry deps — restored via `forge install` (see README)
+contracts/lib/
 
 # OS
 .DS_Store

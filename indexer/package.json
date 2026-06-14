@@ -1,0 +1,19 @@
+{
+  "name": "odyssey-zk-indexer",
+  "version": "1.0.0",
+  "description": "ERC-20 snapshot indexer + Poseidon2 depth-16 Merkle tree for Odyssey zk-reputation",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "index": "node src/index.mjs",
+    "get-root": "node src/cli.mjs get-root",
+    "get-path": "node src/cli.mjs get-path",
+    "serve": "node src/server.mjs",
+    "test": "node src/test-vector.mjs",
+    "recompute": "node src/recompute.mjs"
+  },
+  "dependencies": {
+    "@zkpassport/poseidon2": "^0.6.2",
+    "viem": "^2.21.54"
+  }
+}

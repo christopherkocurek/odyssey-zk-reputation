@@ -39,7 +39,8 @@ Real numbers (nargo `1.0.0-beta.2`, bb `0.82.2`; Apple M3 Pro; 2026-06-14):
 | Circuit size | **4,361 gates** |
 | Proof size | **14,276 bytes** (keccak oracle) |
 | Native proving time | **~0.13 s** (warm) |
-| On-chain `verify()` gas | **~1,743,621** |
+| Browser / WASM proving time | **~0.55–0.67 s** (warm, sub-second) |
+| On-chain `verify()` gas | **~1,749,601** |
 | Verifier bytecode | **21,584 bytes** (optimizer on) — fits the EIP-170 24,576-byte limit |
 
 The Poseidon2 implementation is verified **byte-identical** between the Noir circuit and the JavaScript indexer (`@aztec/bb.js`, `@zkpassport/poseidon2`).
@@ -49,7 +50,9 @@ The Poseidon2 implementation is verified **byte-identical** between the Noir cir
 ```
 docs/CANONICAL-SPEC.md   ⭐ the cross-component contract (hash, leaf, tree, nullifier, public inputs, test vector)
 circuits/                the Noir circuit + benchmark harness + test vectors
-contracts/               the generated HonkVerifier + Foundry gas tests
+contracts/               registry, soulbound credential (ERC-5192), room gate, verifier — Foundry (32 tests green)
+indexer/                 reproducible snapshot service (Transfer logs → Poseidon2 Merkle root) + public recompute script
+app/                     in-browser (WASM) proving harness + benchmark
 ```
 
 ## Build & test
@@ -64,6 +67,15 @@ cd circuits
 nargo test          # soundness + Poseidon2 byte-equality vectors
 nargo info          # constraint count
 # see circuits/BENCHMARK.md for proving + verifier-size + gas reproduction
+
+# Contracts (Foundry)
+cd contracts
+forge install foundry-rs/forge-std OpenZeppelin/openzeppelin-contracts
+forge test          # 32 tests: soundness gates, soulbound, replay, gating
+
+# Indexer (reproducible snapshot)
+cd indexer && npm install
+node src/recompute.mjs   # independently recompute + byte-match a published root
 ```
 
 Read [`docs/CANONICAL-SPEC.md`](docs/CANONICAL-SPEC.md) before touching any circuit, indexer, or contract code — every constant there is part of a cross-component contract, and changing one silently breaks every proof.
